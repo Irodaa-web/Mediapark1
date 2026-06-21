@@ -1,0 +1,257 @@
+"use client";
+import Link from "next/link";
+
+import { useState, useEffect } from "react";
+import { CiPhone } from "react-icons/ci";
+import { IoLocationOutline } from "react-icons/io5";
+import { HiMenuAlt3 } from "react-icons/hi";
+import { IoIosSearch } from "react-icons/io";
+import { FiBox } from "react-icons/fi";
+import { LuGitCompareArrows } from "react-icons/lu";
+import { SlBasket } from "react-icons/sl";
+import { FaRegHeart } from "react-icons/fa";
+import { IoPersonOutline } from "react-icons/io5";
+
+import { Swiper, SwiperSlide } from "swiper/react";
+import "swiper/css";
+
+import { IoClose } from "react-icons/io5";
+
+
+const menu = [
+  { id: 1, name: "Biz haqimizda", href: "/about" },
+  { id: 2, name: "Mediablog", href: "/mediablog" },
+  { id: 3, name: "Yetkazib berish", href: "/delivery" },
+  { id: 4, name: "Do'konlar", href: "/stores" },
+  { id: 5, name: "Muddatli to'lov", href: "/installment" },
+  { id: 6, name: "Biz bilan bog'laning", href: "/contact" },
+];
+
+const words = [
+  { id: 1, name: "Apple" },
+  { id: 2, name: "Samsung" },
+  { id: 3, name: "Smartfonlar" },
+  { id: 4, name: "Konditsionerlar" },
+  { id: 5, name: "Ventilyatorlar" },
+  { id: 6, name: "Sharbat chiqargichlar" },
+  { id: 7, name: "Sovutgichlar" },
+  { id: 8, name: "Muzlatish kameralari" },
+  { id: 9, name: "Noutbuklar" },
+  { id: 10, name: "Televizorlar" },
+  { id: 11, name: "Barcha tovarlar" }
+];
+
+const city = [
+  { id: 1, name: "Toshkent" },
+  { id: 2, name: "Toshkent viloyati" },
+  { id: 3, name: "Jizzax viloyati" },
+  { id: 4, name: "Namangan viloyati" },
+  { id: 5, name: "Surxondaryo viloyati" },
+  { id: 6, name: "Samarqand viloyati" },
+  { id: 7, name: "Sirdaryo viloyati" },
+  { id: 8, name: "Farg'ona viloyati" },
+  { id: 9, name: "Xorazm viloyati" },
+  { id: 10, name: "Navoiy viloyati" },
+  { id: 11, name: "Qashqadaryo viloyati" },
+  { id: 12, name: "Qoraqalpog'iston Respublikasi" },
+  { id: 13, name: "Buxoro viloyati" },
+];
+
+export default function Navbar() {
+  const [open, setOpen] = useState(false);
+  const [popen, setpOpen] = useState(false);
+  const [language, setLanguage] = useState("O'zbek");
+
+  const words1 = [
+    "Xiaomi",
+    "Smartfonlar",
+    "Televizorlar",
+    "Artel",
+    "Samsung",
+    "MacBook",
+
+  ];
+
+  const [text, setText] = useState("");
+  const [wordIndex, setWordIndex] = useState(0);
+  const [deleting, setDeleting] = useState(false);
+  const [selectedCity, setSelectedCity] = useState("Toshkent");
+
+  useEffect(() => {
+    const currentWord = words1[wordIndex];
+
+    const timeout = setTimeout(
+      () => {
+        if (!deleting) {
+          setText(currentWord.slice(0, text.length + 1));
+
+          if (text === currentWord) {
+            setTimeout(() => setDeleting(true), 1000);
+          }
+        } else {
+          setText(currentWord.slice(0, text.length - 1));
+
+          if (text === "") {
+            setDeleting(false);
+            setWordIndex((prev) => (prev + 1) % words1.length);
+          }
+        }
+      },
+      deleting ? 50 : 100
+    );
+
+    return () => clearTimeout(timeout);
+  }, [text, deleting, wordIndex]);
+  return (
+    <nav className=" bg-white ">
+      <div className=" flex justify-between ">
+
+        <div className="   w-60 flex justify-between text-gray-600 mt-1 ">
+          <div className="flex text"> <CiPhone className="text-base" /><p>+998 71 203 33 33</p></div>
+          <div className="flex text"><IoLocationOutline className="text-base" /><p onClick={() => setpOpen(!popen)}>Toshkent</p></div></div>
+
+        {popen && (
+          <div className="fixed inset-0 flex items-center justify-center bg-black/30 backdrop-blur-sm z-55 font-medium text-[12px] ">
+            <div className="bg-white p-6 rounded-3xl w-96 max-h-[80vh] overflow-y-auto ">
+              <div className="flex justify-between items-center border-none "> <h2 className="mb-4 text-[15px]">Shaharni tanlang</h2>
+                <IoClose
+                  onClick={() => setpOpen(false)}
+                  className="  w-7 h-7  -mt-5"
+
+
+                /></div>
+              <div className="grid gap-3 ">
+                {city.map((object) => (
+                  <div
+                    onClick={() => setSelectedCity(object.name)}
+                    key={object.id}
+                    className="w-full bg-gray-100 p-5 rounded-xl flex justify-between items-center"
+                  >
+                    <span>{object.name}</span>
+                    <input
+                      type="radio"
+                      name="city"
+                      checked={selectedCity === object.name}
+                      onChange={() => setSelectedCity(object.name)}
+                      className="w-4 h-4  accent-red-600"
+                    />
+                  </div>
+                ))}
+              </div>
+
+
+            </div>
+          </div>
+        )}
+
+
+        <div className="w-200   flex justify-between items-center">
+          {menu.map((item) => (
+            <Link
+              key={item.id}
+              href={item.href}
+              className="text"
+            >
+              {item.name}
+            </Link>
+
+          ))}
+
+          <div className="relative z-52">
+            <button
+              onClick={() => setOpen(!open)}
+              className="text w-20 h-10"
+            >
+              {language} ⌵
+            </button>
+
+            {open && (
+              <div className="absolute top-full right-0 mt-1 w-28 bg-white border rounded-xl shadow-md ">
+                <button
+                  onClick={() => {
+                    setLanguage("O'zbek");
+                    setOpen(false);
+                  }}
+                  className="w-full h-10 text-[13px] flex items-center justify-between px-3 "
+                >
+                  O'zbek
+                  {language === "O'zbek" && <span>✓</span>}
+                </button>
+
+                <button
+                  onClick={() => {
+                    setLanguage("Русский");
+                    setOpen(false);
+                  }}
+                  className="w-full h-10 text-[13px] flex items-center justify-between px-3"
+                >
+                  Русский
+                  {language === "Русский" && <span>✓</span>}
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+
+      </div>
+      <div className=" fixed top-23 z-50 bg-white/90 ">
+        <div className="flex mt-3 w-full justify-between  fixed top-8 z-50 bg-white/90 pt-2 ">
+          <p className="text-[25px] font-bold "><span className="text-red-600">MEDIA</span><span className="text-blue-950">PARK</span></p>
+          <button className=" bg-red-600 inline-flex w-25 h-12  rounded-xl text-white items-center text-center font-bold text-[14px] pl-3"><HiMenuAlt3 className="text-xl font-bold" />Katalog</button>
+          <div className="relative w-full max-w-md">
+            <input
+              type="text"
+              placeholder={text + "|"}
+              className="w-full h-12 border border-gray-600 rounded-xl pr-14 pl-5"
+            />
+
+            <button className="absolute right-1 top-1/2 -translate-y-1/2 bg-red-600 w-10 h-10 rounded-xl flex items-center justify-center">
+              <IoIosSearch className="text-white text-xl" />
+            </button>
+          </div>
+
+
+          <div className=" flex gap-5 ">  <p className=" text-center"><FiBox className=" ml-5 w-15 h-5" /> Buyurtma holati</p>
+            <p className=" text-center"><LuGitCompareArrows className="ml-2 w-15 h-5" /> Taqqoslash</p>
+            <p className=" text-center"><SlBasket className=" w-15 h-5" />Savatcha</p>
+            <p className=" text-center"><FaRegHeart className=" w-15 h-5" /> Sevimli</p>
+            <p className=" text-center"><IoPersonOutline className=" w-15 h-5" />Kirish</p>
+          </div>
+        </div>
+
+        <Swiper
+          slidesPerView={3}
+          spaceBetween={15}
+          className=" text-[15px]  w-full  "
+
+        >
+          <SwiperSlide className="!w-auto text">
+            <p className="w-20 text-center  border rounded-xl mt-2 bg-[url('/photo.png')] bg-cover bg-left text-white font-bold "  >
+              Aksiyalar
+            </p>
+          </SwiperSlide>
+
+          <SwiperSlide className="!w-auto text">
+            <p className="w-20 text-center  border rounded-xl  mt-2 ">
+              Dyson
+            </p>
+          </SwiperSlide>
+
+          {words.map((word) => (
+            <SwiperSlide key={word.id} className="!w-auto text ">
+              <p className="px-4 py-2  ">
+                {word.name}
+              </p>
+            </SwiperSlide>
+          ))}
+        </Swiper>
+
+
+      </div></nav>
+
+
+
+
+
+  );
+}
