@@ -46,21 +46,21 @@ function page() {
             <p className='text-4xl font-bold  text-center '>Qulay tarzda boʻlib toʻlash</p><br /><br />
             <img src="/installment/photo2.jpg" alt="error" className='w-[98%] ml-[1%] rounded-xl' /><br /><br />
             <p className='text-4xl font-bold  text-center '>Biz 40 dan ortiq top kompaniyalar bilan hamkorlik qilamiz.</p><br /><br />
-            <div className='flex justify-evenly'>
+            <div className='grid grid-cols-5 '>
                 <img src="/installment/photo3.svg" alt="error" className=' w-45 h-13' />
                 <img src="/installment/photo11.png" alt="error" className=' w-45 h-13' />
                 <img src="/installment/photo4.png" alt="error" className=' w-45 h-13' />
                 <img src="/installment/photo5.png" alt="error" className=' w-45 h-13' />
                 <img src="/installment/photo6.png" alt="error" className=' w-45 h-13' />
             </div><br />
-            <div className='flex justify-around w-[80%]  ml-[10%]'>
+            <div className='grid grid-cols-4 w-[80%] ml-[10%]'>
                 <img src="/installment/photo7.svg" alt="error" className=' w-45 h-20' />
                 <img src="/installment/photo8.svg" alt="error" className=' w-45 h-20' />
                 <img src="/installment/photo9.svg" alt="error" className=' w-45 h-20' />
                 <img src="/installment/photo10.svg" alt="error" className=' w-45 h-20' />
             </div><br /><br />
             <p className='text-4xl font-bold  text-center '>Nega Mediaparkda to‘lov yoki muddatli to‘lov bilan xarid qilish qulay?</p><br /><br />
-            <div className='w-[98%] ml-[1%] grid grid-cols-3 gap-5'>
+            <div className='w-[98%] ml-[1%] grid lg:grid-cols-3 gap-5'>
                 {card.map((item) => {
                     return (
                         <div key={item.id} className='border border-gray-300 rounded-xl text-center p-15 hover:border-red-500 transition-transform duration-300 hover:scale-105'>
@@ -71,7 +71,7 @@ function page() {
                 })}
             </div><br /><br />
             <p className='text-4xl font-bold  text-center '>Toʻlovni rasmiylashtirish uchun:</p><br /><br />
-            <div className='w-[80%] ml-[10%] grid grid-cols-3 gap-20'>
+            <div className='w-[80%] ml-[10%] grid  grid-cols-2 lg:grid-cols-3 gap-20'>
                 {phone.map((item) => {
                     return (
                         <div key={item.id} className=' rounded-2xl'>
@@ -83,7 +83,7 @@ function page() {
             </div><br /><br />
             <p className='text-4xl font-bold  text-center '>Muddatli toʻlov shartlari</p><br /><br />
             {/* Birinchi 3 ta card */}
-            <div className='grid grid-cols-3 gap-5 w-[98%] ml-[1%]'>
+            <div className='grid  grid-cols-2 lg:grid-cols-3 gap-5 w-[98%] ml-[1%]'>
                 {shart.slice(0, 3).map((item) => (
                     <div key={item.id} className='border border-gray-300 rounded-3xl p-5'>
                         <img src={item.img} alt="error" className='mx-auto h-20' />
@@ -101,12 +101,14 @@ function page() {
                 ))}
             </div>
 
-            {/* Tugma bosilganda qolgan 2 ta card */}
             {showAll && (
-                <div className="flex justify-center gap-5 mt-5">
+                <div className="grid grid-cols-2 lg:grid-cols-3 gap-5 w-[98%] ml-[1%] mt-5">
                     {shart.slice(3).map((item) => (
-                        <div key={item.id} className='border border-gray-300 rounded-3xl p-5 w-[32%]'>
-                            <img src={item.img} alt="error" className='mx-auto h-20' />
+                        <div
+                            key={item.id}
+                            className="border border-gray-300 rounded-3xl p-5"
+                        >
+                            <img src={item.img} alt="error" className="mx-auto h-20" />
 
                             {labels.map((label, index) => (
                                 <div
@@ -120,8 +122,7 @@ function page() {
                         </div>
                     ))}
                 </div>
-            )}
-
+            )}F
 
             <button
                 onClick={() => setShowAll(!showAll)}

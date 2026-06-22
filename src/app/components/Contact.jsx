@@ -58,7 +58,7 @@ function Contact() {
     ];
   return (
    
-                <div className='w-[99%] ml-[0.5%] bg-white rounded-xl  h-150 mt-4     flex justfiy-between '>
+                <div className='w-[99%] ml-[0.5%] bg-white rounded-xl pb-10 mt-4     flex flex-col md:flex-row'>
                 <div className='   p-10 '>
                     <p className='text-blue-950 font-bold text-4xl'>Savollar. Takliflar.<br /> Shikoyatlar</p><br />
                     <p className='font-medium text-gray-600'>Bizga yozing. Biz sizning xabaringizni qabul qilishdan xursand bo'lamiz.</p>
@@ -79,7 +79,7 @@ function Contact() {
                     </div></div>
 
 
-                <div className='w-[50%]  p-5'>
+                <div className='lg:w-[50%] w-[100%] border p-5 '>
                     <form onSubmit={handleSubmit} className="  p-8 shadow-xl rounded-xl bg-white ">
                         <label htmlFor="name" className="font-medium text-[14px]">
                             Ism<span className='text-red-600'>*</span>

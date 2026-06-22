@@ -68,7 +68,7 @@ export default function page() {
     return (
         <div className='bg-gray-100'>
             <style>{`
-        navbar {
+        nav {
           display: none;
         }
       `}</style>
@@ -106,7 +106,7 @@ export default function page() {
                     <p>Mediapark - maishiy texnika sohasida Oʻzbekistonning yetakchi doʻkonlar tarmogʻi hisoblanadi. U 2015-yilda Oʻzbekistondagi birinchi doʻkonlar tarmogʻi sifatida oʻz faoliyatini boshlagan. Kompaniyamiz bugungacha millionlab yurtdoshlarimizga sifatli va hamyonbop mahsulotlarni yetkazib bergan va bu ishda davom etmoqda. Bizning 38 ta filialimiz mavjud boʻlib, ular orqali doimiy oflayn va onlayn savdolar yoʻlga qoʻyilgan.Kompaniyamizning shiori - ishonchlilik, qulaylik va yetakchilik. Biz maishiy texnika va elektronika sohasida insonlarga chin hamkor boʻla olamiz. Biz mijozlarimiz va hamkorlarimizga maishiy texnika va elektronikaning keng assortimentini taqdim etamiz. Doʻkonlarimizda 200 dan ortiq brendlar tomonidan ishlab chiqarilgan 21 000 dan ortiq turdagi tovarlar mavjud.Kompaniyamiz oʻz oldiga biznesni rivojlantirish bilan birga mijozlarga sifatli mahsulot yetkazib berish va ular uchun qulay muhitni yaratish maqsadlarini qoʻygan.</p>
                 </div>
 
-                <div className='grid grid-cols-4 gap-5 w-full mt-10  px-13 '>
+                <div className='grid lg:grid-cols-4 md:grid-cols-2 gap-5 w-full mt-10  px-13  '>
                     {card.map((item) => {
                         return (
                             <div key={item.id} className='border border-gray-200 pl-5 rounded-xl  py-7 '>
@@ -117,8 +117,9 @@ export default function page() {
                     })}
                 </div>
 
-                <div className='w-[92%] ml-[4%] rounded-xl  h-90 mt-17 flex justify-between relative '>
-                    <div className="rounded-xl h-full p-15 w-[34.5%] bg-[url('/about/Background.png')] bg-cover bg-center ">
+                <div className="w-[92%] ml-[4%] rounded-xl mt-17 relative flex flex-col lg:flex-row">
+                    {/* Chap blok */}
+                    <div className="rounded-xl p-8 lg:p-15 w-full lg:w-[34.5%] bg-[url('/about/Background.png')] bg-cover bg-center">
 
                         <p className='text-blue-950 text-5xl font-bold'><span>21 000</span> <span className='text-red-600'>+</span></p><br />
                         <p className='text-gray-600'>Biz sizga do'konlarimizda 21<br /> 000 ta mahsulotning katta <br />tanlovini taqdim etamiz.</p>
@@ -136,27 +137,68 @@ export default function page() {
                         </div>
                     </div>
 
-                    <div className=' w-[65%] object-cover'>
-                        <img src="/about/About1.jpg" alt="error" className='h-full' />
+                    <div className="w-full lg:w-[65%] relative">
+                        <img src="/about/About1.jpg"
+                            alt="error"
+                            className="w-full h-full object-cover rounded-xl" />
                     </div>
 
-                    <button className='w-23 h-23 bg-red-600 rounded-full absolute top-38 left-89 border-4 border-white'
+                    <button
+                        className="
+                           lg:hidden
+                           w-16 h-16
+                           bg-red-600
+                           rounded-full
+                           border-4 border-white
+                           absolute
+                           left-1/2
+                           top-1/2
+                           -translate-x-1/2
+                           -translate-y-1/2
+                            "
                         onClick={() =>
                             window.open(
-                                "https://youtu.be/EPvr2krq6F8?si=9XTwtp41HuIQ6bMK",
-                                "_blank"
+                                'https://youtu.be/EPvr2krq6F8?si=9XTwtp41HuIQ6bMK',
+                                '_blank'
                             )
-                        }>
-                        <FaPlay className='text-white text-4xl ml-7  ' />
-                        <p className='absolute text-white text-5xl left-40 top-5 font-bold  w-150'>Biz qanday ishlayapmiz?</p>
+                        }
+                    >
+                        <FaPlay className="text-white text-2xl mx-auto" />
                     </button>
 
 
-                </div></div>
+                {/* Desktop uchun */}
+                <button
+                    className="
+      hidden lg:block
+      w-23 h-23
+      bg-red-600
+      rounded-full
+      absolute
+      top-1/2
+      left-[34.5%]
+      -translate-x-1/2
+      -translate-y-1/2
+      border-4 border-white
+    "
+                    onClick={() =>
+                        window.open(
+                            'https://youtu.be/EPvr2krq6F8?si=9XTwtp41HuIQ6bMK',
+                            '_blank'
+                        )
+                    }
+                >
+                    <FaPlay className="text-white text-4xl ml-7" />
+                    <p className="absolute text-white text-5xl left-40 top-5 font-bold whitespace-nowrap">
+                        Biz qanday ishlayapmiz?
+                    </p>
+                </button>
+                </div>
+                </div>
 
-            <div className='w-[99%] ml-[0.5%] bg-white rounded-xl  h-190 mt-4'>
+            <div className='w-[99%] ml-[0.5%] bg-white rounded-xl  pb-10 mt-4'>
                 <p className='text-blue-950 font-bold text-center text-5xl pt-15'>Qadriyatlar</p><br /><br />
-                <div className='grid grid-cols-3   w-[92%] ml-[4%] gap-5'>
+                <div className='grid lg:grid-cols-3   w-[92%] ml-[4%] gap-5'>
                     {card1.map((item) => {
                         const Icon = item.icon
                         return (
@@ -171,10 +213,10 @@ export default function page() {
 
             </div>
 
-            <div className='w-[99%] ml-[0.5%] bg-white rounded-xl  h-460 mt-4'>
+            <div className='w-[99%] ml-[0.5%] bg-white rounded-xl  mt-4'>
                 <p className='text-blue-950 font-bold text-center text-5xl pt-15'>Mukofotlar</p><br /><br />
 
-                <div className="grid grid-cols-3 w-[90%] ml-[5%] gap-20">
+                <div className="grid  grid-cols-1 md:grid-cols-2 lg:grid-cols-3 w-[90%] ml-[5%] gap-20">
                     {mukofot1.map((item) => {
                         const activeIndex = activeImages[item.id] || 0;
 
@@ -221,7 +263,7 @@ export default function page() {
                 </div>
 
                 {open && (
-                    <div className='grid  grid-cols-3 w-[90%] ml-[5%] gap-20 mt-15 '>
+                    <div className='grid  grid-cols-1 md:grid-cols-2  lg:grid-cols-3 w-[90%] ml-[5%] gap-20 mt-15 '>
                         {all.map((item) => {
                             return (
                                 <div key={item.id} className=''>
@@ -239,7 +281,7 @@ export default function page() {
                 >  {open ? "Yashirish" : "Barcha mukofotlar"}
                 </button><br /><br /><br />
 
-                <div className="w-full h-110 border text-white bg-[url('/about/Delivery.jpg')] bg-cover bg-center pl-10">
+                <div className="w-full border text-white bg-[url('/about/Delivery.jpg')] bg-cover bg-center pl-10">
                     <p className=' text-4xl font-bold mt-20 leading-15'>Mediapark sizga buyurtmangizni<br />    tez va ishonchli yetkazib beradi.</p><br />
                     <p className='font-medium'>Buyurtmangiz siz istagan vaqtda ishonchli va xavfsiz yetkazib beriladi.</p><br />
                     <button className='bg-red-600 rounded-xl px-5 py-3 text-white text-center mt-5'>Biz bilan bog'laning</button>
@@ -248,7 +290,7 @@ export default function page() {
                 <p className='text-2xl font-bold text-blue-950 text-center mt-15'>Biz 40 dan ortiq top kompaniyalar bilan hamkorlik qilamiz.</p><br />
 
                 <div className="relative">
-                    <button className="custom-prev absolute bg-white p-3 rounded-full border left-5 z-10 mt-1">
+                   <button className="custom-prev absolute left-5 top-1/2 -translate-y-1/2 bg-white p-3 rounded-full border z-10">
                         <FaArrowLeftLong />
                     </button>
 
@@ -274,7 +316,7 @@ export default function page() {
                         ))}
                     </Swiper>
 
-                    <button className="custom-next absolute bg-white p-3 rounded-full border z-10 right-5 -mt-11">
+                  <button className="custom-next absolute right-5 top-1/2 -translate-y-1/2 bg-white p-3 rounded-full border z-10">
                         <FaArrowRightLong />
                     </button>
                 </div></div>

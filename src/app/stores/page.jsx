@@ -47,14 +47,19 @@ function page() {
   ]
   return (
     <div className='bg-gray-100'>
+        <style>{`
+        nav {
+          display: none;
+        }
+      `}</style>
         <div className='w-full'>
           <div className='flex gap-3 ml-3'>
           <Link href="/" className=' px-2 py-1 mt-25 rounded-sm bg-gray-100 text-[13px] text-gray-600'>Asosiy sahifa/ </Link>
           <p className=' px-2 py-1 mt-25 rounded-sm bg-gray-100 text-[13px]'>Bizning do'konlarimiz</p>
         </div><br /><br />
         <p className='text-4xl font-bold text-blue-950 ml-3'>Bzining do'konlarimiz</p>
-<div className='flex justify-evenly'>
-        <div className='w-[30%] rounded-xl bg-white ml-3 shadow-lg h-[600px] overflow-y-auto p-3'>
+<div className='flex flex-col lg:flex-row justify-evenly '>
+        <div className='lg:w-[30%] rounded-xl bg-white ml-3 shadow-lg h-[600px] overflow-y-auto p-3 mt-10'>
           <input type="text" placeholder="Do'konnni qidirish" className='border rounded-xl border-gray-300 font-medium text-gray-600 w-[90%] ml-[5%] p-3 mt-3' />
       <Link href="/error" > <button className='w-25 h-10 border border-gray-300 rounded-xl hover:border-black ml-[5%] font-medium text-[13px] mt-5'>Hozir ochiq</button></Link>
       <Link href="/error" > <button className='w-25 h-10 border border-gray-300 rounded-xl hover:border-black ml-[5%] font-medium text-[13px]'>Yaqin joyda</button></Link>
@@ -74,9 +79,9 @@ function page() {
         
 </div>
       {/* Leaflet */}
-        <div className='w-[65%] h-[600px] rounded-xl relative z-0'>
+        <div className='lg:w-[65%]  mt-10 rounded-xl relative z-0'>
             <Map/>
-            <img src="/stores/images1.png" alt="error" className='w-20 h-20 border' />
+           
         </div>
         </div>
     </div><br /><br /></div>
