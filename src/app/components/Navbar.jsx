@@ -1,5 +1,7 @@
 "use client";
 import Link from "next/link";
+import { useFavorite } from "../context/FavoriteContext";
+import { useCompare } from "../context/CompareContext";
 
 import { useState, useEffect } from "react";
 import { CiPhone } from "react-icons/ci";
@@ -16,6 +18,8 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 
 import { IoClose } from "react-icons/io5";
+
+
 
 
 const menu = [
@@ -61,6 +65,8 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [popen, setpOpen] = useState(false);
   const [language, setLanguage] = useState("O'zbek");
+  const { favorites } = useFavorite();
+  const { compare } = useCompare(); 
 
   const words1 = [
     "Xiaomi",
@@ -102,8 +108,9 @@ export default function Navbar() {
 
     return () => clearTimeout(timeout);
   }, [text, deleting, wordIndex]);
+
   return (
-    <nav className=" bg-white ">
+    <nav className=" ">
       <div className=" flex justify-between ">
 
         <div className="   w-60 flex justify-between text-gray-600 mt-1 ">
@@ -194,8 +201,8 @@ export default function Navbar() {
         </div>
 
       </div>
-      <div className=" fixed top-23 z-50 bg-white/90 ">
-        <div className="flex mt-3 w-full justify-between  fixed top-8 z-50 bg-white/90 pt-2 ">
+      <div className=" fixed top-23 z-50  ">
+        <div className="flex mt-3 w-full justify-between  fixed top-8 z-50 bg-white/90 pt-5 ">
           <p className="text-[25px] font-bold "><span className="text-red-600">MEDIA</span><span className="text-blue-950">PARK</span></p>
           <button className=" bg-red-600 inline-flex w-25 h-12  rounded-xl text-white items-center text-center font-bold text-[14px] pl-3"><HiMenuAlt3 className="text-xl font-bold" />Katalog</button>
           <div className="relative w-full max-w-md">
@@ -212,9 +219,26 @@ export default function Navbar() {
 
 
           <div className=" flex gap-5 ">  <p className=" text-center"><FiBox className=" ml-5 w-15 h-5" /> Buyurtma holati</p>
-            <p className=" text-center"><LuGitCompareArrows className="ml-2 w-15 h-5" /> Taqqoslash</p>
+             <Link href="/compare" className="text-center relative    inline-block">
+              <LuGitCompareArrows className="w-5 h-5 block mx-auto" />
+
+              <span className="absolute  -top-1 right-0 bg-red-500 text-white text-xs w-5 h-5 flex items-center justify-center rounded-full">
+                {compare.length}
+              </span>
+
+              <div>Taqqoslash</div>
+            </Link>
+           
             <p className=" text-center"><SlBasket className=" w-15 h-5" />Savatcha</p>
-            <p className=" text-center"><FaRegHeart className=" w-15 h-5" /> Sevimli</p>
+            <Link href="/favorites" className="text-center relative    inline-block">
+              <FaRegHeart className="w-5 h-5 block mx-auto" />
+
+              <span className="absolute  -top-1 right-0 bg-red-500 text-white text-xs w-5 h-5 flex items-center justify-center rounded-full">
+                {favorites.length}
+              </span>
+
+              <div>Sevimli</div>
+            </Link>
             <p className=" text-center"><IoPersonOutline className=" w-15 h-5" />Kirish</p>
           </div>
         </div>
@@ -222,7 +246,7 @@ export default function Navbar() {
         <Swiper
           slidesPerView={3}
           spaceBetween={15}
-          className=" text-[15px]  w-full  "
+          className=" text-[15px]  w-full  mt-5  bg-white/90  "
 
         >
           <SwiperSlide className="!w-auto text">
@@ -254,4 +278,4 @@ export default function Navbar() {
 
 
   );
-}
+};

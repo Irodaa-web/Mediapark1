@@ -8,7 +8,7 @@ function Code() {
         { id: 3, logo: "/apple.svg", name: "" },
     ];
     return (
-        <div className="w-[101%] -ml-3 pl-3 bg-gray-100  border-gray-100 lg:flex justify-between place-items-end md:inline-block sm:inline-block ">
+        <div className="w-[101%] -ml-3 pl-10 bg-gray-100  border-gray-100 lg:flex justify-between place-items-end md:inline-block sm:inline-block ">
             <div className="md:mr-60 sm:mr-60"><p className="text-[35px] font-bold pt-10"><span className="text-red-600">MEDIA</span><span className="text-blue-950">PARK</span></p>
                 <p className="text-blue-950 font-bold text-3xl mt-15 leading-[40px]" >Sizning doʻkoningiz endi<br /> doimo yoningizda!</p>
                 <p className="text-gray-600 mt-3">Smartfonlar, planshetlar va eng soʻnggi<br /> elektronika mahsulotlarini Mediapark ilovasida <br />topishingiz mumkin.</p><br />

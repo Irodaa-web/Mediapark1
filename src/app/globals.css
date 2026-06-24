@@ -12,22 +12,19 @@
 .oy{
     font-size: 13px;
     color:  rgb(14, 14, 90);
-    padding: 5px;
     border: 1px solid  rgb(13, 13, 53);
     border-radius: 10px;
     display: inline-block;
 }
-.narx{
-    font-size: 25px;
-}
+
 .basket{
     width: 35px;
     height: 35px;
     background-color: red;
     border-radius: 10px;
     position: absolute;
-    bottom: 5;
-    right: 5;
+    bottom: 13;
+    right: 15;
 }
 .bold{
     font-weight: bold;

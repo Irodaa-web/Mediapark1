@@ -1,8 +1,10 @@
 import { Golos_Text } from "next/font/google";
 import "./globals.css";
-import Footer from "./components/Footer.jsx"
-import Navbar from "./components/Navbar.jsx"
+import Footer from "./components/Footer.jsx";
+import Navbar from "./components/Navbar.jsx";
 import "leaflet/dist/leaflet.css";
+import { FavoriteProvider } from "./context/FavoriteContext";
+import { CompareProvider } from "./context/CompareContext";
 
 const golos = Golos_Text({
   subsets: ["latin", "cyrillic"],
@@ -16,11 +18,17 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body className={`${golos.className} min-h-full  `}>
-        <Navbar/>
-        {children}
-        <Footer/>
+      <body className={`${golos.className} min-h-full`}>
+        
+        <FavoriteProvider>
+          <CompareProvider>
+          <Navbar />
+          {children}
+          <Footer />
+          </CompareProvider>
+        </FavoriteProvider>
+
       </body>
     </html>
   );
-} 
+}
