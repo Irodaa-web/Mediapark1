@@ -13,6 +13,7 @@ import { LuGitCompareArrows } from "react-icons/lu";
 import { SlBasket } from "react-icons/sl";
 import { FaRegHeart } from "react-icons/fa";
 import { IoPersonOutline } from "react-icons/io5";
+import { FaChevronRight } from "react-icons/fa";
 
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
@@ -64,9 +65,11 @@ const city = [
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [popen, setpOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false); // Sidebar
+
   const [language, setLanguage] = useState("O'zbek");
   const { favorites } = useFavorite();
-  const { compare } = useCompare(); 
+  const { compare } = useCompare();
 
   const words1 = [
     "Xiaomi",
@@ -110,10 +113,10 @@ export default function Navbar() {
   }, [text, deleting, wordIndex]);
 
   return (
-    <nav className=" ">
+    <nav>
       <div className=" flex justify-between ">
 
-        <div className="   w-60 flex justify-between text-gray-600 mt-1 ">
+        <div className="gap-3 w-full flex    text-gray-600 mt-1 ">
           <div className="flex text"> <CiPhone className="text-base" /><p>+998 71 203 33 33</p></div>
           <div className="flex text"><IoLocationOutline className="text-base" /><p onClick={() => setpOpen(!popen)}>Toshkent</p></div></div>
 
@@ -151,38 +154,38 @@ export default function Navbar() {
           </div>
         )}
 
+        <div className="hidden lg:flex justify-between items-center gap-5  ">
 
-        <div className="w-200   flex justify-between items-center">
           {menu.map((item) => (
             <Link
               key={item.id}
               href={item.href}
-              className="text"
+              className="text  whitespace-nowrap "
             >
               {item.name}
             </Link>
-
           ))}
 
-          <div className="relative z-52">
+          <div className="relative z-52 text-[13px] text-gray-600 flex">
             <button
               onClick={() => setOpen(!open)}
-              className="text w-20 h-10"
+              className="w-20 h-10"
             >
               {language} ⌵
             </button>
 
             {open && (
-              <div className="absolute top-full right-0 mt-1 w-28 bg-white border rounded-xl shadow-md ">
+              <div className="absolute top-full right-0 mt-2 w-28 bg-white rounded-xl shadow-lg border ">
+
                 <button
                   onClick={() => {
                     setLanguage("O'zbek");
                     setOpen(false);
                   }}
-                  className="w-full h-10 text-[13px] flex items-center justify-between px-3 "
+                  className="w-full h-10 flex justify-between items-center px-3"
                 >
                   O'zbek
-                  {language === "O'zbek" && <span>✓</span>}
+                  {language === "O'zbek" && "✓"}
                 </button>
 
                 <button
@@ -190,26 +193,122 @@ export default function Navbar() {
                     setLanguage("Русский");
                     setOpen(false);
                   }}
-                  className="w-full h-10 text-[13px] flex items-center justify-between px-3"
+                  className="w-full h-10 flex justify-between items-center px-3"
                 >
                   Русский
-                  {language === "Русский" && <span>✓</span>}
+                  {language === "Русский" && "✓"}
                 </button>
+
               </div>
             )}
           </div>
+
         </div>
+        <button
+          onClick={() => setMenuOpen(true)}
+          className="lg:hidden text-3xl "
+        >
+          ☰
+        </button>
+        {/* Orqa fon */}
+        <div
+          onClick={() => setMenuOpen(false)}
+          className={`fixed inset-0 bg-black/40 z-40 transition-opacity duration-300
+    ${menuOpen ? "opacity-100 visible" : "opacity-0 invisible"}
+    lg:hidden`}
+        ></div>
+
+        {/* Sidebar */}
+        <div
+          className={`fixed top-0 left-0 h-screen w-full bg-white z-55 shadow-xl
+    transform transition-transform duration-300
+    ${menuOpen ? "translate-x-0" : "-translate-x-full"}
+    lg:hidden`}
+        >
+
+          {/* Header */}
+          <div className="flex items-center p-5 border-b">
+
+            <button
+              onClick={() => setMenuOpen(false)}
+              className="text-3xl"
+            >
+              ✕
+            </button>
+            <h2 className="text-xl font-bold mx-auto">Menu</h2>
+          </div>
+
+          {/* Menu */}
+          <div className="flex flex-col p-5 gap-5 border ">
+
+            {menu.map((item) => (
+              <Link
+                key={item.id}
+                href={item.href}
+                onClick={() => setMenuOpen(false)}
+                className="text-lg flex justify-between border rounded-xl border-gray-300 p-3 items-center "
+              >
+                {item.name}<FaChevronRight />
+              </Link>
+            ))}
+
+            <hr />
+
+            {/* Language */}
+            <button
+              onClick={() => setOpen(!open)}
+              className="flex justify-between items-center border rounded-lg px-3 h-11"
+            >
+              {language}
+              ⌵
+            </button>
+
+            {open && (
+              <div className="border rounded-lg overflow-hidden">
+
+                <button
+                  onClick={() => {
+                    setLanguage("O'zbek");
+                    setOpen(false);
+                  }}
+                  className="w-full h-11 flex justify-between items-center px-3"
+                >
+                  O'zbek
+                  {language === "O'zbek" && "✓"}
+                </button>
+
+                <button
+                  onClick={() => {
+                    setLanguage("Русский");
+                    setOpen(false);
+                  }}
+                  className="w-full h-11 flex justify-between items-center px-3"
+                >
+                  Русский
+                  {language === "Русский" && "✓"}
+                </button>
+
+              </div>
+            )}
+
+          </div>
+
+        </div>
+
 
       </div>
       <div className=" fixed top-23 z-50  ">
-        <div className="flex mt-3 w-full justify-between  fixed top-8 z-50 bg-white/90 pt-5 ">
-          <p className="text-[25px] font-bold "><span className="text-red-600">MEDIA</span><span className="text-blue-950">PARK</span></p>
-          <button className=" bg-red-600 inline-flex w-25 h-12  rounded-xl text-white items-center text-center font-bold text-[14px] pl-3"><HiMenuAlt3 className="text-xl font-bold" />Katalog</button>
-          <div className="relative w-full max-w-md">
+        <div className="flex mt-3  w-full  justify-between  fixed top-8 z-50 bg-white/90 pt-5 ">
+          <p className="text-[25px] font-bold hidden lg:block"><span className="text-red-600">MEDIA</span><span className="text-blue-950">PARK</span></p>
+          <button className="hidden  bg-red-600 lg:inline-flex  w-25 h-12  rounded-xl text-white items-center text-center font-bold text-[14px] pl-3"><HiMenuAlt3 className="text-xl font-bold" />Katalog</button>
+
+
+       <div className="grid lg:grid-cols-2 ">
+          <div className="relative w-full ">
             <input
               type="text"
               placeholder={text + "|"}
-              className="w-full h-12 border border-gray-600 rounded-xl pr-14 pl-5"
+              className="w-full h-12 border border-gray-300 rounded-xl pr-14 pl-5"
             />
 
             <button className="absolute right-1 top-1/2 -translate-y-1/2 bg-red-600 w-10 h-10 rounded-xl flex items-center justify-center">
@@ -219,16 +318,16 @@ export default function Navbar() {
 
 
           <div className=" flex gap-5 ">  <p className=" text-center"><FiBox className=" ml-5 w-15 h-5" /> Buyurtma holati</p>
-             <Link href="/compare" className="text-center relative    inline-block">
+            <Link href="/compare" className="text-center relative    inline-block">
               <LuGitCompareArrows className="w-5 h-5 block mx-auto" />
 
-              <span className="absolute  -top-1 right-0 bg-red-500 text-white text-xs w-5 h-5 flex items-center justify-center rounded-full">
+              <span className="absolute -top-1 right-0 bg-red-500 text-white text-xs w-5 h-5 flex items-center justify-center rounded-full">
                 {compare.length}
               </span>
 
               <div>Taqqoslash</div>
             </Link>
-           
+
             <p className=" text-center"><SlBasket className=" w-15 h-5" />Savatcha</p>
             <Link href="/favorites" className="text-center relative    inline-block">
               <FaRegHeart className="w-5 h-5 block mx-auto" />
@@ -240,7 +339,7 @@ export default function Navbar() {
               <div>Sevimli</div>
             </Link>
             <p className=" text-center"><IoPersonOutline className=" w-15 h-5" />Kirish</p>
-          </div>
+          </div></div> 
         </div>
 
         <Swiper
@@ -271,7 +370,8 @@ export default function Navbar() {
         </Swiper>
 
 
-      </div></nav>
+      </div>
+    </nav>
 
 
 

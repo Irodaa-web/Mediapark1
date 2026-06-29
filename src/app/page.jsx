@@ -21,12 +21,12 @@
     return (
       <div className="w-full min-h-screen bg-white">
         <Swiper />
-        <Mediapark/>
+        {/* <Mediapark/> */}
         <Yangi/>
         <Televizor/>
         <Sovutish/>
         <Xit/>
-        <Oshxona/>
+        <Oshxona/>  
         <Tozalik/>
         <Servis/>
         <Maqola/>

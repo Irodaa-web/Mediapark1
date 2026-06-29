@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 .text {
-    font-size: 13px;
+    font-size: 12px;
     color: gray;
     padding: 5px;
 }
