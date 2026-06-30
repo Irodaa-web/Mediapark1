@@ -66,6 +66,7 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [popen, setpOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false); // Sidebar
+  const [catalogOpen, setCatalogOpen] = useState(false);
 
   const [language, setLanguage] = useState("O'zbek");
   const { favorites } = useFavorite();
@@ -297,55 +298,150 @@ export default function Navbar() {
 
 
       </div>
-      <div className=" fixed top-23 z-50  ">
-        <div className="flex mt-3  w-full  justify-between  fixed top-8 z-50 bg-white/90 pt-5 ">
-          <p className="text-[25px] font-bold hidden lg:block"><span className="text-red-600">MEDIA</span><span className="text-blue-950">PARK</span></p>
-          <button className="hidden  bg-red-600 lg:inline-flex  w-25 h-12  rounded-xl text-white items-center text-center font-bold text-[14px] pl-3"><HiMenuAlt3 className="text-xl font-bold" />Katalog</button>
+      <div className="sticky top-0 z-50 bg-white">
+        <div className="flex flex-col lg:flex-row justify-between items-center gap-4 py-4">
+          <p className="text-2xl font-bold lg:hidden text-center">
+            <span className="text-red-600">MEDIA</span>
+            <span className="text-blue-950">PARK</span>
+          </p>
+
+          <p className="text-[25px] font-bold hidden lg:block">
+            <span className="text-red-600">MEDIA</span>
+            <span className="text-blue-950">PARK</span>
+          </p>
+
+          {/* KATALOG */}
+          <button
+            onClick={() => setCatalogOpen(!catalogOpen)}
+            className="hidden lg:inline-flex bg-red-600 w-25 h-12 rounded-xl text-white items-center font-bold text-[14px] pl-3"
+          >
+            <HiMenuAlt3 className="text-xl" />
+            Katalog
+          </button>
+
+          {/* {catalogOpen && (
+            <div
+              className="absolute top-full left-0 w-full bg-white rounded-b-2xl shadow-xl border z-50"
+            >
+              <div className="p-8">
+                <h2 className="text-2xl font-bold">
+                  Kategoriyalar
+                </h2>
+              </div>
+            </div>
+          )} */}
 
 
-       <div className="grid lg:grid-cols-2 ">
-          <div className="relative w-full ">
-            <input
-              type="text"
-              placeholder={text + "|"}
-              className="w-full h-12 border border-gray-300 rounded-xl pr-14 pl-5"
-            />
 
-            <button className="absolute right-1 top-1/2 -translate-y-1/2 bg-red-600 w-10 h-10 rounded-xl flex items-center justify-center">
-              <IoIosSearch className="text-white text-xl" />
-            </button>
+          <div className="flex flex-col lg:grid lg:grid-cols-[1fr_auto] gap-4 w-full">
+            <div className="relative w-full ">
+              <input
+                type="text"
+                placeholder={text + "|"}
+                className="w-full h-12 border border-gray-300 rounded-xl pr-14 pl-5"
+              />
+
+              <button className="absolute right-1 top-1/2 -translate-y-1/2 bg-red-600 w-10 h-10 rounded-xl flex items-center justify-center">
+                <IoIosSearch className="text-white text-xl" />
+              </button>
+            </div>
+
+            {/* Desktop */}
+            <div className="hidden lg:flex gap-5 items-center"> <p className=" text-center"><FiBox className=" ml-5 w-15 h-5" /> Buyurtma holati</p>
+              <Link href="/compare" className="text-center relative    inline-block">
+                <LuGitCompareArrows className="w-5 h-5 block mx-auto" />
+
+                <span className="absolute -top-1 right-0 bg-red-500 text-white text-xs w-5 h-5 flex items-center justify-center rounded-full">
+                  {compare.length}
+                </span>
+
+                <div>Taqqoslash</div>
+              </Link>
+
+              <p className=" text-center"><SlBasket className=" w-15 h-5" />Savatcha</p>
+              <Link href="/favorites" className="text-center relative    inline-block">
+                <FaRegHeart className="w-5 h-5 block mx-auto" />
+
+                <span className="absolute  -top-1 right-0 bg-red-500 text-white text-xs w-5 h-5 flex items-center justify-center rounded-full">
+                  {favorites.length}
+                </span>
+
+                <div>Sevimli</div>
+              </Link>
+              <p className=" text-center"><IoPersonOutline className=" w-15 h-5" />Kirish</p>
+            </div>
+
+            {/* Mobile */}
+            <div className="fixed bottom-0 left-0 w-full bg-white border-t shadow-lg flex justify-around items-center h-16 lg:hidden z-50">
+
+              <div className="flex flex-col items-center text-xs">
+                <FiBox className="text-xl" />
+                <span>Buyurtma</span>
+              </div>
+
+              <Link href="/compare" className="relative flex flex-col items-center text-xs">
+                <LuGitCompareArrows className="text-xl" />
+
+                {compare.length > 0 && (
+                  <span className="absolute -top-1 right-2 bg-red-600 text-white rounded-full w-5 h-5 flex items-center justify-center text-[10px]">
+                    {compare.length}
+                  </span>
+                )}
+
+                <span>Taqqoslash</span>
+              </Link>
+
+              <div className="flex flex-col items-center text-xs">
+                <SlBasket className="text-xl" />
+                <span>Savatcha</span>
+              </div>
+
+              <Link href="/favorites" className="relative flex flex-col items-center text-xs">
+                <FaRegHeart className="text-xl" />
+
+                {favorites.length > 0 && (
+                  <span className="absolute -top-1 right-2 bg-red-600 text-white rounded-full w-5 h-5 flex items-center justify-center text-[10px]">
+                    {favorites.length}
+                  </span>
+                )}
+
+                <span>Sevimli</span>
+              </Link>
+
+              <div className="flex flex-col items-center text-xs">
+                <IoPersonOutline className="text-xl" />
+                <span>Kirish</span>
+              </div>
+
+            </div>
+
           </div>
-
-
-          <div className=" flex gap-5 ">  <p className=" text-center"><FiBox className=" ml-5 w-15 h-5" /> Buyurtma holati</p>
-            <Link href="/compare" className="text-center relative    inline-block">
-              <LuGitCompareArrows className="w-5 h-5 block mx-auto" />
-
-              <span className="absolute -top-1 right-0 bg-red-500 text-white text-xs w-5 h-5 flex items-center justify-center rounded-full">
-                {compare.length}
-              </span>
-
-              <div>Taqqoslash</div>
-            </Link>
-
-            <p className=" text-center"><SlBasket className=" w-15 h-5" />Savatcha</p>
-            <Link href="/favorites" className="text-center relative    inline-block">
-              <FaRegHeart className="w-5 h-5 block mx-auto" />
-
-              <span className="absolute  -top-1 right-0 bg-red-500 text-white text-xs w-5 h-5 flex items-center justify-center rounded-full">
-                {favorites.length}
-              </span>
-
-              <div>Sevimli</div>
-            </Link>
-            <p className=" text-center"><IoPersonOutline className=" w-15 h-5" />Kirish</p>
-          </div></div> 
         </div>
+        {catalogOpen && (
+          <div className="w-full bg-white border rounded-xl shadow-xl mt-2 p-6">
+            <h2 className="text-2xl font-bold">Kategoriyalar</h2>
+
+            {/* Kategoriyalar shu yerga */}
+          </div>
+        )}
 
         <Swiper
-          slidesPerView={3}
+          breakpoints={{
+            0: {
+              slidesPerView: 2.5,
+              spaceBetween: 10,
+            },
+            640: {
+              slidesPerView: 4,
+              spaceBetween: 15,
+            },
+            1024: {
+              slidesPerView: 8,
+              spaceBetween: 20,
+            },
+          }}
           spaceBetween={15}
-          className=" text-[15px]  w-full  mt-5  bg-white/90  "
+          className=" text-[15px]  w-full  lg:mt-5  bg-white/90  "
 
         >
           <SwiperSlide className="!w-auto text">
